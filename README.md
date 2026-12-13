@@ -12,11 +12,18 @@ It runs every morning on GitHub Actions: **no server, no manual work, no cost.**
 
 ## What you get
 
-| Google Sheet | Telegram alert |
-|---|---|
-| **Latest**: today's prices, discounts, ratings, stock | 📉 Box of Chocolate Candy: $12.99 → $9.99 (−23.1%) |
-| **History**: every daily snapshot, for trend charts | 🆕 New product: Hiking Boots ($89.99) |
-| **Changes**: a log of every detected change | ✅ Back in stock: Dark Red Energy Potion |
+**An instant Telegram alert when something changes:**
+
+<img src="docs/telegram.png" alt="Telegram alert listing a price drop, a price increase, a product back in stock and a new product" width="480">
+
+**A Google Sheet that keeps itself up to date:**
+
+![Google Sheet with scraped products: name, brand, price, original price, discount, rating, reviews and stock](docs/sheet.png)
+
+The sheet has three tabs:
+- **Latest**: today's prices, discounts, ratings and stock
+- **History**: every daily snapshot, ready for trend charts
+- **Changes**: a log of every detected change
 
 Fields collected per product: name, brand, current price, original price, discount %,
 rating, review count, stock status, latest review date, product URL, image URL.

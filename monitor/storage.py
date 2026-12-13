@@ -77,6 +77,30 @@ class SheetStore:
         ws.clear()
         ws.update([list(df.columns)] + _rows(df), value_input_option="USER_ENTERED")
         ws.freeze(rows=1)
+        self._format_latest(ws, df)
+
+    @staticmethod
+    def _format_latest(ws: gspread.Worksheet, df: pd.DataFrame) -> None:
+        """Bold header, currency/percent formats, readable column widths."""
+        def column(name: str) -> str:
+            return gspread.utils.rowcol_to_a1(1, df.columns.get_loc(name) + 1)[:-1]
+
+        last = column(df.columns[-1])
+        formats = [{"range": f"A1:{last}1", "format": {
+            "textFormat": {"bold": True},
+            "backgroundColor": {"red": 0.86, "green": 0.92, "blue": 0.98},
+        }}]
+        for name in ("price", "original_price"):
+            if name in df.columns:
+                formats.append({"range": f"{column(name)}2:{column(name)}", "format": {
+                    "numberFormat": {"type": "CURRENCY", "pattern": "$#,##0.00"}}})
+        if "discount_pct" in df.columns:
+            formats.append({"range": f"{column('discount_pct')}2:{column('discount_pct')}", "format": {
+                "numberFormat": {"type": "NUMBER", "pattern": '0.0"%"'}}})
+        ws.batch_format(formats)
+        # Size the data columns to fit; leave the long URL columns at default width
+        resizable = [c for c in df.columns if c not in ("url", "image_url")]
+        ws.columns_auto_resize(0, df.columns.get_loc(resizable[-1]))
 
     def append(self, table: str, df: pd.DataFrame) -> None:
         if df.empty:
