@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+.env
+# Never commit Google credentials
+service-account*.json
+*credentials*.json
